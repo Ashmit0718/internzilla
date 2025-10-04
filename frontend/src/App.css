@@ -1,0 +1,154 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary-color: #1f2937;
+  --background-color: #f3f4f6;
+  --card-background: #ffffff;
+  --text-color: #111827;
+  --text-light: #6b7280;
+  --border-color: #e5e7eb;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --danger-color: #dc2626;
+  --danger-hover: #b91c1c;
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background-color: var(--background-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Main Layout & Centering Fix --- */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.container {
+  flex-grow: 1; /* Allows the main content to fill available vertical space */
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-decoration: none;
+  text-align: center;
+}
+.button:active {
+  transform: scale(0.98);
+}
+
+/* --- Header --- */
+.header {
+  background-color: var(--card-background);
+  color: var(--text-color);
+  padding: 1rem 0;
+  box-shadow: var(--box-shadow);
+  flex-shrink: 0; /* Prevents header from shrinking */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.logo { font-size: 1.75rem; font-weight: 800; }
+.logo-intern { color: var(--primary-color); }
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.logout-button { background-color: var(--primary-color); color: white; }
+.logout-button:hover { background-color: var(--primary-hover); }
+
+/* --- Auth Page (Centering Fix) --- */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1; /* This makes the login form center itself vertically */
+}
+.auth-card { background-color: var(--card-background); padding: 2.5rem; border-radius: 0.75rem; box-shadow: var(--box-shadow); width: 100%; max-width: 420px; text-align: center; border: 1px solid var(--border-color); }
+.auth-title { margin-bottom: 0.5rem; }
+.auth-subtitle { color: var(--text-light); margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.5rem; text-align: left; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; font-size: 1rem; box-sizing: border-box; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+.auth-button { width: 100%; background-color: var(--primary-color); color: white; margin-top: 1rem; padding: 0.8rem 1.5rem; }
+.auth-button:hover { background-color: var(--primary-hover); }
+.auth-button:disabled { background-color: #9ca3af; cursor: not-allowed; }
+.toggle-auth { margin-top: 1.5rem; color: var(--text-light); }
+.toggle-auth-button { background: none; border: none; color: var(--primary-color); font-weight: 600; cursor: pointer; padding: 0 0.5rem; }
+.toggle-auth-button:hover { text-decoration: underline; }
+.error-message { color: var(--error-color); margin-bottom: 1rem; background-color: rgba(239, 68, 68, 0.1); padding: 0.75rem; border-radius: 0.5rem; text-align: center; }
+.success-message { color: var(--success-color); margin-bottom: 1rem; background-color: rgba(16, 185, 129, 0.1); padding: 0.75rem; border-radius: 0.5rem; text-align: center; }
+
+/* --- Dashboards & Content Pages --- */
+.dashboard-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;}
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.dashboard-card-link { text-decoration: none; color: inherit; cursor: pointer; }
+.dashboard-card-link .dashboard-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.dashboard-card { background-color: var(--card-background); padding: 1.5rem; border-radius: 0.75rem; box-shadow: var(--box-shadow); transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--border-color); }
+.dashboard-card h3 { margin-top: 0; font-size: 1.25rem; color: var(--primary-color); }
+.dashboard-card p { color: var(--text-light); line-height: 1.5; }
+.form-card { max-width: 800px; margin: 0 auto; }
+.form-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
+.back-button { margin-bottom: 1.5rem; background: none; border: 1px solid var(--border-color); color: var(--text-light); }
+.back-button:hover { background-color: #e5e7eb; }
+.internship-list { display: flex; flex-direction: column; gap: 1rem; }
+.internship-card { background-color: var(--card-background); padding: 1.5rem; border-radius: 0.75rem; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
+.internship-title { font-size: 1.25rem; font-weight: 600; color: var(--primary-color); margin: 0; }
+.internship-meta { color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem;}
+.apply-button { background-color: var(--success-color); color: white; }
+.apply-button:hover { background-color: #059669; }
+
+/* --- Admin User Table --- */
+.user-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.user-table th, .user-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+.user-table th { background-color: #f9fafb; font-weight: 600; color: var(--text-light); }
+.user-table tbody tr:hover { background-color: #f9fafb; }
+.user-table .actions-cell { display: flex; gap: 0.5rem; }
+.actions-cell .button { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.button-edit { background-color: #f59e0b; color: white; }
+.button-edit:hover { background-color: #d97706; }
+.button-remove { background-color: var(--danger-color); color: white; }
+.button-remove:hover { background-color: var(--danger-hover); }
+
+/* --- Modal --- */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: white; padding: 2rem; border-radius: 0.75rem; box-shadow: var(--box-shadow); width: 100%; max-width: 500px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+.button-secondary { background-color: #e5e7eb; color: var(--text-color); }
+.button-secondary:hover { background-color: #d1d5db; }
+
+/* --- Analytics Page --- */
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background-color: var(--card-background); padding: 1.5rem; border-radius: 0.75rem; box-shadow: var(--box-shadow); text-align: center; border: 1px solid var(--border-color); }
+.stat-card h3 { margin-top: 0; font-size: 1.1rem; color: var(--text-light); }
+.stat-card .stat-number { font-size: 3rem; font-weight: 700; color: var(--primary-color); margin: 0.5rem 0 0 0; }
+.chart-card { padding: 2rem; }
+.chart-container { position: relative; height: 400px; }
